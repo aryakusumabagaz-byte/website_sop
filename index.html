@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilih Kategori</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+
+            /* --- BACKGROUND BARU (GRADIENT) --- */
+            background: linear-gradient(135deg, #1e3c72, #2a5298, #4b6cb7, #6a85d8);
+            background-size: cover;
+            text-align: center;
+            color: white;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.35);
+            padding: 15px;
+            font-size: 24px;
+            font-weight: bold;
+            backdrop-filter: blur(4px);
+        }
+
+        .container {
+            margin-top: 60px;
+        }
+
+        h1 {
+            background: rgba(0,0,0,0.5);
+            padding: 10px 20px;
+            display: inline-block;
+            border-radius: 12px;
+            backdrop-filter: blur(3px);
+        }
+
+        /* --- KOTAK KATEGORI --- */
+        .menu-box {
+            width: 260px;
+            margin: 18px auto;
+            padding: 18px;
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.25s;
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+
+        .menu-box:hover {
+            background: rgba(255,255,255,0.25);
+            transform: scale(1.05);
+        }
+
+        /* --- GRID SOP --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 15px;
+        }
+
+        /* --- KOTAK SOP --- */
+        .item {
+            background: rgba(255,255,255,0.85);
+            color: black;
+            border-radius: 12px;
+            cursor: pointer;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+            transition: 0.25s;
+        }
+
+        .item:hover {
+            transform: scale(1.05);
+        }
+
+        .item img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+        }
+
+        .item-title {
+            padding: 10px;
+            font-weight: bold;
+            font-size: 16px;
+            background: #f3f3f3;
+            text-align: center;
+        }
+
+        .nav {
+            margin-top: 20px;
+        }
+
+        .nav button {
+            width: 120px;
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+            background: #fff;
+            color: black;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .nav button:hover {
+            background: #e5e5e5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">STANDAR OPERATION PROCEDURE STAMPING TOOLS DIVISION</div>
+
+<div id="page1" class="container">
+    <h1>PILIH KATEGORI</h1>
+
+    <div class="menu-box" onclick="openKategori('line_engsel')">LINE ENGSEL</div>
+    <div class="menu-box" onclick="openKategori('traga')">TRAGA</div>
+    <div class="menu-box" onclick="openKategori('mesin_small')">MESIN SMALL</div>
+    <div class="menu-box" onclick="openKategori('mesin_big')">MESIN BIG</div>
+</div>
+
+<div id="pageSOP" style="display:none;">
+    <div class="header" id="judulKategori">SOP</div>
+    <div class="grid" id="listSOP"></div>
+    <div class="nav">
+        <button onclick="backHome()">Kembali</button>
+    </div>
+</div>
+
+<script>
+    const sopList = {
+        line_engsel: ["BENDING CNC (AFM FABTEK) 13", "BENDING CNC (AFM FABTEK) 38", "BUBUT CNC", "LINE PRESS 150 HYDRAULIC", "TORENT"],
+        traga: ["M/C Las CO K200", "Patent MIG2700S", "SPOT WELD M/C 3322", "SPOT WELD M/C 2", "SPOT WELD M/C 3", "SPOT WELD M/C 4", "SPOT WELD M/C 5", "SPOT WELD M/C 6", "M/C Crane 6", "M/C Crane ", "CHUO W1", "CHUO W22", "DEGENSHA W3", "WSS Machine 04"],
+        mesin_small: ["Small Press 60Ts Aida", "Small Press 75Ts Aida", "SOP mc 80Ts AIDA 2023", "SOP mc 80Ts AIDA C80E 2023", "SOP mc 80Ts AIDA C80E", "SOP mc 80Ts AIDA C80H 2023", "SOP mc 80Ts AIDA C80H", "SOP mc 80Ts AIDA","SOP mc 110Ts AIDA C110J 2023", "SOP mc 110Ts AIDA C110J", "SOP mc 110Ts Chinfong 2023", "SOP mc 110Ts Chinfong", "SOP mc 150Ts AIDA C150C 2023", "SOP mc 150Ts AIDA C150C"],
+        mesin_big: ["Simpac line B", "Line cieh 500TS", "Line cieh 1000TS", "Line cieh 2000TS",]
+    };
+
+    const sopImages = {
+        line_engsel: ["cnc_13.jpg","cnc_38.jpg","bubut.jpg","pres.jpg","torent.jpg","gambar6.jpg","gambar7.jpg","gambar8.jpg"],
+        traga: ["pana.jpg","mig2700.jpg","tecna 3222.jpg","mc 2.jpg","mc 3.jpg","mc 4.jpg","mc 5.jpg","mc 6.jpg","","mccrane.jpg"],
+        mesin_small: ["smal_pres60ts.jpg","smal_pres75ts.jpg","80ts.jpg","80ts c80E.jpeg","c80 2023.jpg","c80h.jpg","c80 ton.jpg","80ts aida.jpg","110j.jpg","mc100j.jpeg","110chinfong.jpeg","110chinfong2023.jpeg","150ts.jpeg","150ts2023.jpg"],
+        mesin_big: ["simpac.jpg","500ts.jpg","1000ts.jpg","2000ts.png",]
+    };
+
+    const sopLinks = {
+        line_engsel:["SOP BENDING 13.pdf","sop_bending_38.pdf","sop_bubut_cnc.pdf","pres_150.pdf","SOP TORENT.pdf",],
+        traga:["LAS PANA K200.pdf","LAS PATENT.pdf","TECNA.pdf","04. SOP OBARA.pdf","05.SOP Peigest.pdf","06. SOP WPI 01.pdf","wp2.pdf","Dengensha.pdf","crane6.pdf","Crane_krisbow.pdf","CHUO W1.pdf","CHUO W2.pdf","DAGENSHA W3.pdf","TOASEKI W4.pdf"],
+        mesin_small:["60ts AIDA.pdf","75ts aida.pdf","80ts aida 23.pdf","C80E 2023.pdf","80Ts C80EE.pdf","C80H 2023.pdf"," 80Ts AIDA C80H.pdf","SOP mc 80Ts AIDA.pdf","SOP mc 110Ts AIDA C110J 2023.pdf","SOP mc 110Ts AIDA C110J.pdf","SOP mc 110Ts Chinfong 2023.pdf","SOP mc 110Ts Chinfong.pdf","SOP mc 110Ts Chinfong.pdf","SOP mc 150Ts AIDA C150C 2023.pdf","SOP mc 150Ts AIDA C150C.pdf"],
+        mesin_big:["simpacc.pdf","cieh 500.pdf","cieh 1000.pdf","cieh 2000.pdf",]
+    };
+
+    function openKategori(kat) {
+        document.getElementById('page1').style.display = 'none';
+        document.getElementById('pageSOP').style.display = 'block';
+        document.getElementById('judulKategori').innerText = kat.toUpperCase();
+
+        let container = document.getElementById('listSOP');
+        container.innerHTML = "";
+
+        sopList[kat].forEach((s, index) => {
+            let div = document.createElement('div');
+            div.className = 'item';
+
+            div.innerHTML = `
+                <img src="${sopImages[kat][index]}" alt="${s}">
+                <div class="item-title">${s}</div>
+            `;
+
+            div.onclick = () => {
+                window.open(sopLinks[kat][index], '_blank');
+            };
+
+            container.appendChild(div);
+        });
+    }
+
+    function backHome() {
+        document.getElementById('page1').style.display = 'block';
+        document.getElementById('pageSOP').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
